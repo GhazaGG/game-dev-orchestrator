@@ -1,0 +1,10 @@
+{
+  "name": "game-dev-orchestrator",
+  "description": "End-to-end orchestrator for solo game development in Unity or Godot: research-validated spec, issues, subagent model routing, cross review, device testing, security and license checks, short progress reports and milestone gates.",
+  "version": "0.1.0",
+  "author": { "name": "GhazaGG", "url": "https://github.com/GhazaGG" },
+  "homepage": "https://github.com/GhazaGG/game-dev-orchestrator",
+  "repository": "https://github.com/GhazaGG/game-dev-orchestrator",
+  "license": "MIT",
+  "keywords": ["gamedev", "unity", "godot", "orchestration", "mobile"]
+}
