@@ -1,6 +1,10 @@
 {
   "name": "ghazagg-plugins",
-  "owner": { "name": "GhazaGG", "url": "https://github.com/GhazaGG" },
+  "description": "Claude Code plugins by GhazaGG for solo game development.",
+  "owner": {
+    "name": "GhazaGG",
+    "url": "https://github.com/GhazaGG"
+  },
   "plugins": [
     {
       "name": "game-dev-orchestrator",
