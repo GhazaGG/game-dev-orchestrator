@@ -21,7 +21,10 @@ Run the cheapest layer that can catch the problem first.
 - Tests: Unity Test Framework EditMode for the simulation assembly.
   `"<Unity.exe>" -batchmode -nographics -projectPath <path> -runTests -testPlatform EditMode -testResults <path>/TestResults.xml -logFile -`
 - Build: a static build method invoked with `-executeMethod`, then `adb install -r <apk>`.
-- Performance: an in-game frame-time logger that writes averages to logcat, read with `adb logcat -s Unity`; Unity Profiler over USB for deep dives.
+- Performance: an in-game frame-time logger that writes averages to logcat, read with `adb logcat -s Unity`; Unity Profiler over USB for deep dives. A 30 FPS cap hides headroom, so also log CPU/GPU work time from `FrameTimingManager` (enable `PlayerSettings.enableFrameTimingStats`) and drop the first window (load and shader warm-up).
+- Editor installs: Unity Hub can add modules (`"Unity Hub.exe" -- --headless install-modules --version X -m android --cm`) only to editors it installed itself; otherwise it fails with "No modules found for this editor". Then install a Hub-managed editor of the same minor line with the modules in one go (`install --version X -m android --cm`; list versions with `editors --releases`) instead of patching SDK/NDK/JDK by hand, and update the spec's engine version.
+- Hub CLI and first IL2CPP builds are slow and the Hub CLI sometimes never exits: run them in the background with a timeout and watch for the result (a file appearing, a log line), never in the foreground.
+- `.gitignore` also needs Unity 6's `/.utmp/` and `ProjectSettings/PackageManager.policy`; check `git status` for new engine folders before every commit.
 
 ### Godot
 - Tests: GUT or gdUnit4 run headless (`godot --headless -s ...` per the framework's docs).
@@ -31,6 +34,11 @@ Run the cheapest layer that can catch the problem first.
 ### Both
 - Thermal state: `adb shell dumpsys thermalservice` before and after the session.
 - If no device is connected, say so in the report; never mark a device-dependent "done when" as met without a device run.
+- When the cable won't work (no USB notification on the phone usually means a charge-only cable), offer in this order: wireless debugging (`adb pair <ip:port>` with the code typed by the user, then `adb connect <ip:port>`), manual APK install plus an on-screen stats overlay the user screenshots, or deferring the device test. Deferring is the user's decision: record it in the spec, open an issue for it, and make it a start condition of the first milestone that adds rendering load.
+
+### Windows tooling
+- Windows PowerShell 5.1 `Set-Content`/`Out-File -Encoding utf8` writes a BOM, and Unity rejects `Packages/manifest.json` with a BOM ("Non-whitespace before {"). Edit JSON and config files with the file tools or a script that writes UTF-8 without BOM, then validate (`python -c "import json; json.load(open(p, encoding='utf-8'))"`).
+- Removing a JSON entry with line-based tools can leave a trailing comma; validate after every edit.
 
 ## Security and compliance
 Check at every milestone gate, and on any task that touches build config, networking, saves or assets.
