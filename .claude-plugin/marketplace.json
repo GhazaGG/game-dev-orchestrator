@@ -1,0 +1,11 @@
+{
+  "name": "ghazagg-plugins",
+  "owner": { "name": "GhazaGG", "url": "https://github.com/GhazaGG" },
+  "plugins": [
+    {
+      "name": "game-dev-orchestrator",
+      "source": "./",
+      "description": "End-to-end orchestrator for solo game development in Unity or Godot."
+    }
+  ]
+}
