@@ -1,5 +1,14 @@
 # Planning and execution
 
+## Environment preflight (start of every milestone)
+Check the toolchain before the first task, so a missing piece surfaces as one early blocker instead of a stall halfway through. Run these in parallel; each is a quick command:
+- Engine: the spec's exact editor version is installed and can open the project in batchmode.
+- Platform support: the target's build module is installed for that editor (Unity: `Editor/Data/PlaybackEngines/AndroidPlayer` with `SDK`, `NDK`, `OpenJDK`; Godot: export templates and Android SDK path).
+- Device: `adb devices -l` lists the floor device, if the milestone has a device "done when".
+- Test runner: one empty or existing test run passes headless.
+- Repo: `git status` clean, `gh auth status` ok when a GitHub remote exists.
+Collect everything missing into a single blocker report with the fix for each item. Items that need the user's hands (a phone, an install approval) go first so they can run in the background while you work on what is unblocked.
+
 ## Where issues live
 Check `git remote get-url origin`.
 - **GitHub remote exists**: use GitHub Issues (prefer `gh-axi`, fall back to `gh`). One issue per task, a label per milestone (`M1`), and a status label (`todo`, `doing`, `review`, `done`, `blocked`). Creating issues is planning inside the user's own repo and needs no extra confirmation; creating the repo or pushing does.
@@ -29,6 +38,9 @@ Dynamic rules:
 - **Blocker** when it still fails twice on opus: stop and send a blocker report.
 - **De-escalate** when a task turns out mechanical (the brief shrank to a few obvious edits): drop a level for it and similar tasks.
 - Note the model used in the task row so the pattern is visible in the milestone report.
+
+## Doing it yourself
+Small tasks that depend on each other in sequence (project setup, a config change followed by the build that verifies it) are cheaper to implement directly than to brief a subagent for each. Do them inline and write `inline` in the Model column. Two rules still hold: review always goes to a different agent, and anything the routing table marks opus (security, core math) still goes to opus.
 
 ## Parallelism
 At most 3–5 subagents at once. Run in parallel only what is independent: research questions, review angles, separate test suites, tasks touching disjoint files. Agents that write code into overlapping files run one at a time; if two writers must run together, give them `isolation: "worktree"`.
