@@ -40,7 +40,9 @@ Opsi:
    - Review and security findings: count, severity, what was fixed.
    - Tokens per phase from the ledger, with a note that the main conversation's tokens are not included.
    - Next milestone preview: 3–5 lines.
-   Update the same page for later milestones of the same project (same file path) so the link stays stable, or one page per milestone if the user prefers.
+   Update the same page for later milestones of the same project (same file path) so the link stays stable, or one page per milestone if the user prefers. Keep the page's HTML and its images in the project (`docs/reports/`) and commit them, so the page can be republished from any session.
+   - Mark each "done when" item as proven, partial, or moved, and say exactly what was not verified (for example "rendered in the editor, not run in Play mode"). An honest "partial" is worth more than a green row.
+3. **Merge on approval only.** The milestone branch is merged and pushed after the user approves the gate, not before.
 
 ## When to use a visual
 Use one when it replaces at least a paragraph: progress across many tasks, numbers against a budget, comparison of options, a flow or architecture. Don't decorate a three-line task report with a chart.
