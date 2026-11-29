@@ -24,11 +24,18 @@ Discover → Research & validate → Spec → Plan (issues) → Execute
 
 ## Install
 
-```bash
-git clone https://github.com/GhazaGG/game-dev-orchestrator ~/.claude/skills/game-dev-orchestrator
+This repo is a Claude Code plugin and its own marketplace. In Claude Code 2.1.275 or later:
+
+```
+/plugin install game-dev-orchestrator --marketplace GhazaGG/game-dev-orchestrator
 ```
 
-On Windows the target is `%USERPROFILE%\.claude\skills\game-dev-orchestrator`.
+On older versions, add the marketplace first:
+
+```
+/plugin marketplace add GhazaGG/game-dev-orchestrator
+/plugin install game-dev-orchestrator@ghazagg-plugins
+```
 
 It works best alongside the [superpowers](https://github.com/obra/superpowers) skills (`brainstorming`, `writing-plans`), which it calls for the conversational design and planning steps. Without them it still works from its own checklists.
 
@@ -40,18 +47,22 @@ Just talk about your game project: "let's plan a new game", "continue M1", "what
 
 | File | Purpose |
 |---|---|
+All skill files live in `skills/game-dev-orchestrator/`.
+
+| File | Purpose |
+|---|---|
 | `SKILL.md` | Entry point: phase loop, autonomy rules, which reference to read when |
 | `references/preproduction.md` | Idea → approved spec checklist |
 | `references/research.md` | Research and validation matrix |
-| `references/execution.md` | Issues, model routing, subagent briefs, token ledger |
-| `references/quality.md` | Review, testing (Unity/Godot), security, milestone gate |
+| `references/execution.md` | Environment preflight, issues, model routing, subagent briefs, token ledger |
+| `references/quality.md` | Review, testing (Unity/Godot), device fallbacks, security, milestone gate |
 | `references/reporting.md` | Report rules and templates |
 
 Report examples are in Indonesian because that is the author's language; the skill writes reports in whatever language you use.
 
 ## Status
 
-Early. Being validated on a real mobile game project; expect revisions. Issues and PRs welcome.
+v0.1.0. Revised after its first real milestone on an Android game (see `CHANGELOG.md`); expect more revisions. Issues and PRs welcome.
 
 ## License
 
